@@ -1,0 +1,11 @@
+node_modules/
+.tmp/
+out/
+coverage/
+.DS_Store
+.env
+.env.*
+*.log
+*.bak
+*.local
+LEEME.md

@@ -1,0 +1,96 @@
+PAPER BEARINGS
+Two seats, one harbour   /   Dos asientos, un puerto
+
+ENGLISH
+
+Unzip the whole folder first. Open paper-bearings.html in a recent browser.
+Select EN. No sign-in, server, online fonts or installation required.
+On a phone use a browser that runs local HTML and JavaScript. If the phone
+only offers a file preview, open the hosted app before the lesson or use paper.
+
+TRY IT ALONE
+Read the first note from your seat. Put the boat where you think it belongs.
+Turn the chart, compare interpretations, then try the three rewrites.
+On the new chart, give the buoy a row and a column. Print or keep your page.
+
+RUN A 20-MINUTE LESSON
+Open Teacher’s kit. Start in pairs before the solo exercise if you want
+to observe an unaided first attempt. Keep the worked example on page 5
+and in Teacher’s kit covered until after B. Omit all personal details.
+Use the flat map or the 3D table. Tab to the map, use arrows to explore
+and press Enter or Space on a mooring. To work on paper, open
+paper-kit-en.pdf and print single-sided, scaled to fit Letter or A4.
+
+One screen
+The writer chooses a destination and seals a note. Cover the screen, then
+pass it across. The reader chooses a spot, can mark another and explains
+which words guided the choice. Pass back before comparing. Rewrite for a
+fresh reader. Save the private journal before closing. No automatic saving.
+
+Separate screens
+The writer keeps paper-PRIVATE-journal and shares only paper-note. The
+reader uses Open file, chooses the note and returns paper-reply. The writer
+opens the original journal and its matching reply. Save after each change.
+“reviewed” in a journal filename means the latest reply is included.
+Check your Downloads folder. The eight characters before .json help
+identify a set. Files are plain text.
+Keep the journal and printed pages away from the next reader.
+
+TRY THE FICTIONAL EXAMPLE
+In example-en, use Open file for paper-PRIVATE-journal-aec10f01.json.
+Choose Open reply and select paper-reply-aec10f01.json. Both spots
+seemed plausible even though the reader picked the right one.
+Compare that with worked-example-paper-PRIVATE-journal-reviewed-bed21f01.json.
+To act as the reader yourself, start with paper-note-aec10f01.json.
+These are teaching examples. No observations from students are included.
+
+ESPAÑOL
+
+Descomprime la carpeta. Abre paper-bearings.html en un navegador reciente.
+Pulsa ES. No necesitas conexión, instalación, servidor ni cuenta.
+En un teléfono, usa un navegador que admita HTML local con JavaScript.
+Si el teléfono solo ofrece una vista previa, abre la versión web antes de
+la clase o usa los recortables.
+
+PRUEBA INDIVIDUAL
+Lee la primera nota desde tu asiento. Pon el barco donde creas que va.
+Gira el plano, compara las interpretaciones y prueba las tres redacciones.
+Para otro puerto, elige una fila y una columna para la boya. Al final
+podrás imprimir tu hoja o guardar una copia.
+
+CLASE DE 20 MINUTOS
+Abre Para docentes. Para observar un primer intento sin ayuda, empieza
+en pareja y deja la práctica individual para después. Tapa el ejemplo de
+la página 5 y de Para docentes hasta terminar B. Evita datos personales.
+Usa el plano o la maqueta. Con el teclado, pulsa Tab,
+recorre el plano con las flechas y elige un amarre con Intro o Espacio.
+Para la versión en papel, imprime paper-kit-es.pdf a una cara y ajusta
+a tamaño carta o A4.
+
+Una pantalla
+El autor elige un destino y cierra la nota. Cubre la pantalla y pasa
+el dispositivo. El lector elige un lugar, puede indicar otro y explica
+qué palabras lo guiaron. Devuelve el dispositivo antes de comparar.
+Revisa la frase para otra persona que aún no conozca el destino.
+Guarda el diario privado antes de cerrar. No hay guardado automático.
+
+Dos pantallas
+El autor conserva paper-PRIVATE-journal y comparte solo paper-note.
+El lector usa Abrir archivo, elige la nota y devuelve paper-reply.
+El autor abre el diario original y la respuesta correspondiente.
+Guarda tras cada cambio. Si el diario lleva «reviewed», contiene la
+última lectura. Comprueba la carpeta de descargas.
+Los ocho caracteres antes de .json ayudan a identificar el conjunto.
+Son archivos sin cifrar. Reserva el diario y las hojas impresas para
+que el próximo lector no vea la solución.
+
+EJEMPLO FICTICIO
+En example-es abre paper-PRIVATE-journal-aec10f02.json con Abrir archivo.
+Usa Abrir respuesta para cargar paper-reply-aec10f02.json. El lector
+acertó, aunque consideró dos opciones. Compara esa primera nota con
+worked-example-paper-PRIVATE-journal-reviewed-bed21f02.json.
+Para hacer la lectura tú, empieza con paper-note-aec10f02.json.
+Los ejemplos son inventados. No incluyen observaciones de estudiantes.
+
+EazyHood with Codex   /   EazyHood con Codex
+https://github.com/EazyHood/paper-bearings

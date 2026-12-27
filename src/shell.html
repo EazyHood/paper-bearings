@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="%%CSP%%">
+<meta name="referrer" content="no-referrer">
+<title>Paper Bearings · A writing workshop for two</title>
+<meta name="description" content="Write directions for a reader facing you. Turn a miniature paper harbour, find the words that led them there, then send a revised note. Works offline.">
+<meta name="theme-color" content="#f9f5e8">
+<link rel="icon" href="%%ICON%%">
+<style id="bookcss">%%STYLES%%</style>
+</head>
+<body>
+<a href="#work" id="skip" class="jump">Skip to the activity</a>
+<header id="mast"></header>
+<main id="work" tabindex="-1">
+  <section id="desk">
+    <article id="intro"></article>
+    <section id="atlas">
+      <div id="map">
+        <canvas role="presentation" aria-hidden="true"></canvas>
+        <div class="locations" role="group"></div>
+        <div class="where" aria-hidden="true" hidden></div>
+      </div>
+      <div class="map-tools" id="under"></div>
+      <div id="key"></div>
+    </section>
+    <article id="sheet"></article>
+  </section>
+  <section id="alone" hidden></section>
+</main>
+<footer id="foot"></footer>
+<div id="voice" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+<dialog id="modal"></dialog>
+<input id="load" type="file" accept=".json,application/json" hidden>
+<div id="printout" hidden></div>
+<template id="en-files">%%PDFEN%%</template><template id="es-files">%%PDFES%%</template>
+<template id="credits">%%LICENSES%%</template>
+<noscript>Enable JavaScript to use the local workshop. Activa JavaScript para usar el taller local.</noscript>
+<script>%%JS%%</script>
+</body></html>
