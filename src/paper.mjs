@@ -310,15 +310,31 @@ export function boat(){
   for(let side of [-1,1]){
     for(let x of [-.305,-.195,-.085,.025,.135])bead(g,0xb7452e,x,.194,.24*side,.027,.91,.96);
   }
-  rod(g,ink,[.038,.246,0],[.038,1.347,0],.019);
-  rod(g,0x773e29,[.045,.392,0],[-.546,.392,.017],.016);
+  const mast=x=>[.038,x,0];
+  rod(g,ink,mast(.246),mast(1.347),.019);
   const sail=group(g);sail.rotation.y=-.13;
-  sheet(sail,0xf2492b,[[-.486,.422,0],[.016,1.293,0],[-.138,.72,-.119]]);
-  sheet(sail,0xe34229,[[-.486,.422,0],[-.138,.72,-.119],[.016,.418,0]]);
-  sheet(sail,0xff7141,[[.016,.418,0],[-.138,.72,-.119],[.016,1.293,0]]);
-  sheet(sail,white,[[.082,.461,0],[.082,1.15,0],[.251,.627,.082]]);
-  sheet(sail,0xffdc89,[[.251,.627,.082],[.082,1.15,0],[.56,.37,0]]);
-  sheet(sail,cream,[[.082,.461,0],[.251,.627,.082],[.56,.37,0]]);
+  const tack=[.016,.418,0],head=[.016,1.293,0],clew=[-.486,.422,0],fold=[-.138,.72,-.119];
+  const inner=[.082,.461,0],peak=[.082,1.15,0],tip=[.56,.37,0],crease=[.251,.627,.082];
+  sheet(sail,0xf2492b,[clew,head,fold]);
+  sheet(sail,0xe34229,[clew,fold,tack]);
+  sheet(sail,0xff7141,[tack,fold,head]);
+  sheet(sail,white,[inner,peak,crease]);
+  sheet(sail,0xffdc89,[crease,peak,tip]);
+  sheet(sail,cream,[inner,crease,tip]);
+  // Lash both folded sails to the spar and the deck in the same local frame.
+  rod(sail,0x773e29,mast(.392),[-.546,.392,0],.016);
+  for(const corner of [head,inner,peak,tack]){
+    rod(sail,cream,mast(corner[1]),corner,.007);
+    bead(sail,brass,...corner,.011);
+  }
+  for(const corner of [clew,tack])rod(sail,cream,corner,[corner[0],.392,0],.007);
+  bead(sail,brass,...clew,.011);
+  rod(sail,cream,peak,tip,.005);
+  rod(sail,cream,peak,mast(1.242),.006);
+  const bow=[.512,.270,-.059];
+  rod(sail,cream,tip,bow,.006);
+  bead(sail,brass,...tip,.012);
+  bead(sail,brass,...bow,.015);
   strand(g,cream,[[-.541,.225,-.01],[-.15,.845,-.014],[.038,1.334,0]],.006);
   sheet(g,0xffb528,[[.038,1.366,0],[-.302,1.289,-.014],[.038,1.215,0]]);
   g.rotation.y=-.54;

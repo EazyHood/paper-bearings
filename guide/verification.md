@@ -9,6 +9,7 @@ Run `npm run verify` after `npm ci`. The test suite exercises the generated char
 | Check | What it covers |
 |---|---|
 | Geometric consistency | A port assigns three distinct landmarks to different rows and columns. Six row permutations times six column permutations give 36 layouts. For each of six moorings, selecting its two landmarks identifies the same spot from either seat. |
+| Boat model | Each of the six sail corners meets a lashing in the assembled 3D mesh, after both rotations. |
 | Responses | 36 charts × 6 targets × 2 pieces × 6 first choices × 6 alternatives including no alternative gives 15,552 cases. Each case is run through the workshop and file logic. |
 | Hidden information | Change only the secret destination through all six possibilities. Compare the complete reader presentation for both languages, including the covered and return screens. File exports are checked separately. |
 | Local exchange | Read, revise, resend, save a history, reopen, combine the wrong pair, then retry correctly. Test malformed and oversized records, stale replies and the three-version limit. |
