@@ -15,7 +15,7 @@ const out=await build({entryPoints:['src/app.mjs'],bundle:true,minify:true,legal
   // Keep multiline shader strings escaped in the single-file HTML.
   supported:{'template-literal':false},charset:'utf8',target:['chrome114','firefox115','safari16.5'],platform:'browser',format:'iife',write:false});
 const js=out.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
-const styles=fonts+read('src/book.css').replace(/\r\n/g,'\n');
+const styles=fonts+['src/book.css','src/readings.css'].map(f=>read(f).replace(/\r\n/g,'\n')).join('\n');
 const ico='data:image/svg+xml,'+encodeURIComponent(icon('mark').replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'));
 const sig=s=>createHash('sha256').update(s).digest('base64');
 const csp="default-src 'none'; script-src 'sha256-"+sig(js)+"'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'";

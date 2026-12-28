@@ -149,8 +149,8 @@ def board(key,seat,x,y,s,active=(),reply=False):
 def cover():
     branding(1,T('Facilitator guide','Guía docente'))
     one(36,82,T('Whose left?','¿La izquierda de quién?'),'F',33,ink,540)
-    block(37,128,T('Ages 11 to 15   /   20 minutes   /   Two writers can swap partners for a fresh reading.',
-        'De 11 a 15 años   /   20 minutos   /   Intercambia lectores entre dos parejas.'),'B',12,sea,535,limit=1)
+    block(37,128,T('Ages 11 to 15   /   20 minutes   /   One writer and three new readers, one per phase.',
+        'De 11 a 15 años   /   20 minutos   /   Un autor y tres lectores nuevos, uno por fase.'),'B',12,sea,535,limit=1)
     rect(36,166,540,194,aqua,10)
     left(52,180,T('Writer','Autor'),116)
     left(205,180,T('Reader','Lector'),116)
@@ -163,12 +163,12 @@ def cover():
        'La misma frase lleva a dos lugares. Imagina que giras un plano media vuelta. Los barcos quedan en extremos opuestos de la misma fila.'),'H',12,ink,205,15.4,7)
     one(36,383,T('Start with their own words','Primero, sus propias palabras'),'F',21,navy)
     steps=[
-      ('0 - 3',T('Set up','Preparación'),T('Print one set per writer, single-sided. Fit to A4 or Letter. Keep pages 1 and 5 for yourself. Cut the dashed lines on pages 2 to 4. Hide the example for now.',
-       'Imprime un juego por autor, a una cara, ajustado a A4 o carta. Reserva las páginas 1 y 5. Recorta por las líneas discontinuas de las páginas 2 a 4. Oculta el ejemplo.')),
-      ('3 - 7',T('Write A1','Escribe A1'),T('Give out the A maps. No pointing or talking. The writer chooses a secret + and passes only the A1 note. The reader marks the A1 reply and returns both slips.',
-       'Reparte los planos A. Sin hablar ni señalar, el autor elige un + secreto y pasa solo la nota A1. El lector marca la respuesta A1 y devuelve ambos papeles.')),
-      ('7 - 13',T('Revise A2','Revisa A2'),T('Compare the first and possible second choices. Show only the lighthouse example above. The writer keeps the same target but revises the note. Invite a fresh reader to try A2.',
-       'Comparen la primera opción y la alternativa. Muestra solo el ejemplo del faro. El autor mantiene el destino y revisa la nota. Pide a otra persona que pruebe A2.')),
+      ('0 - 3',T('Set up','Preparación'),T('Print one set per writer, single-sided to fit A4 or Letter. Keep pages 1 and 5. Cut dashed lines on pages 2 to 4. Readers wait out of sight and earshot until their turn.',
+       'Imprime un juego por autor a una cara en A4 o carta. Reserva 1 y 5. Recorta de 2 a 4 por las líneas discontinuas. Cada lector espera sin ver ni oír la actividad hasta su turno.')),
+      ('3 - 7',T('Write A1','Escribe A1'),T('Give out the A maps and boat. No pointing or talking. The writer chooses a secret + and passes only the A1 note. The reader marks the A1 reply and returns both slips.',
+       'Reparte los planos A y el barco. Sin hablar ni señalar, el autor elige un + secreto y pasa solo la nota A1. El lector marca la respuesta A1 y devuelve ambos papeles.')),
+      ('7 - 13',T('Revise A2','Revisa A2'),T('Compare the first and possible second choices. Show the lighthouse example to the writer only. The writer keeps the same target but revises the note. Invite a fresh reader to try A2.',
+       'Comparen la primera opción y la alternativa. Muestra el ejemplo del faro solo al autor. El autor mantiene el destino y revisa la nota. Pide a otra persona que pruebe A2.')),
       ('13 - 20',T('Transfer B','Prueba B'),T('Put away A. Give out B and the buoy. Without a sentence frame or model, try a new target with a new reader. Ask what survived the change of seat.',
        'Guarda A. Reparte B y la boya. Sin modelo ni plantilla, prueba otro destino con un nuevo lector. Pregunta qué se mantuvo al cambiar de asiento.'))]
     for i,(minutes,action,txt) in enumerate(steps):
@@ -255,7 +255,7 @@ def slips():
             else:
                 board(k[0],'reader',x,y+37,105,reply=True)
                 block(x+116,y+38,T('Write 1 for your choice. Add 2 only if another spot fits.','Pon 1 en tu elección y 2 en otra solo si también encaja.'),'H',11.6,ink,134,13.7,4)
-                block(x+116,y+99,T('Did you know the spot before reading?','¿Conocías el destino antes de leer?'),'B',11.25,ink,135,13,2)
+                block(x+116,y+99,T('Did you know the task or spot already?','¿Ya conocías la tarea o el destino?'),'B',11.25,ink,135,13,2)
                 one(x+116,y+128,T('Yes   /   No   /   Unsure','Sí   /   No   /   No sé'),'B',11.3,sea,138)
                 one(x,y+151,T('What decided it for you?','¿Qué te hizo decidir?'),'H',11.4,ink,250)
                 rule(x,y+187,x+252,y+187,muted,.65)
@@ -284,8 +284,8 @@ def observe():
            'Prueba con «Usa la fila de los pinos y la columna del faro».'),
            'B',12.4,sea,368,16.1,3)
     one(36,347,T('What does the reading tell you?','¿Qué revela cada lectura?'),'F',20,ink,539)
-    block(36,380,T('Turn each reply beside the writer’s map until all three pictures match. Circle one result per column. Leave “No reply” out of counts. Record prior knowledge separately.',
-          'Gira cada respuesta junto al plano del autor hasta alinear los tres dibujos. Rodea un resultado por columna. Excluye «Sin respuesta» del recuento. Anota si ya conocían el destino.'),'H',12.1,ink,529,15.3,3)
+    block(36,380,T('Align the three pictures with the writer’s map. Circle one result per phase. Leave unstarted phases blank. Mark Yes if the task or target was familiar. Compare only replies marked No.',
+          'Alinea los tres dibujos con el plano del autor. Rodea un resultado por fase. Sin empezar, deja en blanco. Marca Sí si ya conocía la tarea o el destino. Compara solo respuestas con No.'),'H',12.1,ink,529,15.3,3)
     for i,key in enumerate(['A1','A2','B']):
         x=36+184*i
         rect(x,438,171,143,pale if i!=1 else aqua,8)
@@ -293,11 +293,11 @@ def observe():
         block(x+11,473,T('1 correct, no second spot\n1 correct, 2 also given\nOnly 2 correct\nNo match\nNo reply',
                 'Acierto sin alternativa\nAcierto con alternativa\nSolo acertó la segunda\nNingún acierto\nSin respuesta'),'H',11.35,ink,150,14.2,5)
         rule(x+11,549,x+160,549,line)
-        one(x+11,557,T('Seen before?   Yes / No / ?', '¿Lo sabía?   Sí / No / ?'),'B',11,ink,151)
+        one(x+11,557,T('Familiar?   Yes / No / ?', '¿Ya conocía?   Sí / No / ?'),'B',11,ink,151)
     one(36,595,T('Which words did the writer change, and why?','¿Qué palabras cambió el autor y por qué?'),'B',13,ink,540)
     writing(36,626,539,2,21)
-    block(36,663,T('Interpreting B. A new target with a new reader is a check on transfer. One match cannot prove that the note was unambiguous or that a lesson worked.',
-        'Cómo leer B. Otro destino y otro lector permiten explorar la transferencia. Un acierto aislado no demuestra que la nota fuera inequívoca ni que la clase haya funcionado.'),
+    block(36,663,T('Count repeat readings as practice. Check B separately, with the same writer, a new map and target and no help. One hit cannot show that the words were clear or the lesson worked.',
+        'Una repetición es práctica. En B comprueba que el mismo autor usó otro plano y destino sin ayuda. Analiza B por separado. Un acierto no demuestra que la frase fuera clara ni que la clase funcionara.'),
         'H',11.55,muted,536,14.5,3)
     refs=[('Sato & Matsushima (2006), Exp. 3','https://pubmed.ncbi.nlm.nih.gov/17037450/',36),
           ('TERC (2023), Barrier Game','https://www.terc.edu/edge/wp-content/uploads/sites/30/2023/09/Barrier-Game_Educator-Guide.pdf',311)]

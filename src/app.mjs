@@ -1,5 +1,6 @@
 import {teaching,journalPages,lessonPage,exportHTML} from './teaching.mjs';
 import * as W from './workshop.mjs';
+import {readingRoom} from './reading-room.mjs';
 import {pairView,draftHint} from './pair-views.mjs';
 import * as H from './harbour.mjs';
 import * as File from './letters.mjs';
@@ -9,9 +10,13 @@ import {createTable} from './table.mjs';
 import {$,E,language,tr,words,say,I,b,primary,inactive,msg,title,copy,fine,btns,prompt,loc,seatTitle,setLanguage,clue,repairList,cross,dotMap,phrase,commentary,field,download,selectLand,activity} from './views.mjs';
 const defaultLesson=()=>({view:'read',seat:'reader',pick:null,repair:null,firstRepair:null,challenge:H.next,across:'',down:'',tested:false,done:false,reflection:'',log:[]});
 const requestedMode=new URL(location.href).searchParams.get('mode');
-let lesson=defaultLesson(),tab=['pair','teacher'].includes(requestedMode)?requestedMode:'solo',
+let lesson=defaultLesson(),tab=requestedMode==='readings'?'teacher':['pair','teacher'].includes(requestedMode)?requestedMode:'solo',
  pair=tab==='pair'?W.fresh():null,deskState=null;
-const stage=createTable($('map'),{onPick:movePiece,icon});
+// Direct links to the kit and class record do not need a WebGL context.
+let stage=null;
+const room=readingRoom({ask,popup,render,advance,refocus,
+ journal:()=>pair?.step==='review'?W.journalLevel(pair):null,
+ activeAtStart:requestedMode==='readings'});
 function mapSettings(obj,opts={}){
  const names=words(),s={chart:obj.chart,piece:obj.piece,pick:null,goal:null,other:null,marked:[],seat:'reader',allow:false,turn:false,names,...opts};
  s.labels=H.cells.map(i=>[
@@ -25,6 +30,7 @@ function mapSettings(obj,opts={}){
 }
 function showMap(s,quiet=false){
  deskState=s;$('desk').hidden=false;$('alone').hidden=true;
+ stage??=createTable($('map'),{onPick:movePiece,icon});
  $('under').innerHTML=(s.turn?'<span class="switch-seat">'+['writer','reader'].map(k=>b('see-'+k,seatTitle(k),'','side','aria-pressed="'+(s.seat===k)+'"')).join('')+'</span>':
    '<span class="seat">'+I('fold')+seatTitle(s.seat)+'</span>')+
    (stage.fallback?'':b('flat',stage.flat?tr('Use 3D','Ver en 3D'):tr('Flat map','Ver plano'),stage.flat?'cube':'chart'));
@@ -35,7 +41,7 @@ function showMap(s,quiet=false){
 }
 function mast(){
  document.documentElement.lang=language;
- document.title='Paper Bearings · '+tr('A writing workshop for two','Taller de escritura en pareja');
+ document.title='Paper Bearings · '+(room.active?tr('The second mark','La segunda marca'):tr('A writing workshop for two','Taller de escritura en pareja'));
  $('skip').textContent=tr('Skip to the activity','Ir a la actividad');
  const passing=W.inPass(pair);
  const page=(id,sym,name)=>b('page-'+id,name,sym,'nav',id===tab?'aria-current="page"':'');
@@ -44,7 +50,7 @@ function mast(){
     b('pass-back',tr('Return without a reading','Devolver sin responder'),'back','nav')):
    page('solo','turn',tr('Try a note','Prueba una nota'))+page('pair','pair',tr('Work in pairs','En pareja'))+page('teacher','book',tr('Teacher’s kit','Para docentes'));
  $('mast').innerHTML='<div class="top"><span class="signature">'+I('mark')+'Paper Bearings</span><nav aria-label="'+tr('Workshop','Taller')+'">'+tools+
- '</nav><div class="utilities">'+(passing?'':b('open',tr('Open file','Abrir archivo'),'open','openBtn'))+'<div class="lang" role="group" aria-label="'+tr('Language','Idioma')+'">'+
+ '</nav><div class="utilities">'+(passing||room.active?'':b('open',tr('Open file','Abrir archivo'),'open','openBtn'))+'<div class="lang" role="group" aria-label="'+tr('Language','Idioma')+'">'+
  ['en','es'].map(k=>b('set-'+k,k.toUpperCase(),'','','lang="'+k+'" aria-label="'+(k==='es'?'Español':'English')+'" aria-pressed="'+(k===language)+'"')).join('')+
  '</div></div></div>';
  $('foot').innerHTML='<div class="bottom"><span>'+I('lock')+tr('Your work stays on this device. Save a file to keep it.','Tu trabajo se queda en este dispositivo. Guarda un archivo para conservarlo.')+'</span>'+b('about',tr('About & credits','Información y créditos'),'info','')+'</div>';
@@ -66,7 +72,7 @@ function panel(intro,tail,base,opts={},kind=''){
  showMap(mapSettings(base,opts));
 }
 function noMap(html){
- stage.cover();deskState=null;
+ stage?.cover();deskState=null;
  for(const id of ['under','key','intro','sheet'])$(id).replaceChildren();
  $('desk').hidden=true;$('alone').innerHTML=html;$('alone').hidden=false;
 }
@@ -294,12 +300,13 @@ function acceptFile(next,attach=false){
 }
 $('load').addEventListener('change',async e=>{
  const file=e.target.files[0];e.target.value='';
- if(!file||!modal.open)return;
+ if(!file||!modal.open||room.active)return;
  const active=++loadSession;
+ const stillReading=()=>active===loadSession&&modal.open&&!room.active;
  try{
    if(file.size>File.maxBytes)throw Error('size');
    const buffer=await file.arrayBuffer();
-   if(active!==loadSession||!modal.open)return;
+   if(!stillReading())return;
    const data=File.parseLetter(new TextDecoder('utf-8',{fatal:true}).decode(buffer));
    if(loadMode==='match'){
       if(data.kind!=='journal'||!pendingReply)throw Error('needJournal');
@@ -312,7 +319,7 @@ $('load').addEventListener('change',async e=>{
       pendingReply=data;return openPanel('match');
    }
    acceptFile(W.resume(data));
- }catch(error){showProblem(error)}
+ }catch(error){if(stillReading())showProblem(error)}
 });
 function fileAction(id){
  if(id==='file-ok'){
@@ -335,8 +342,9 @@ function fileAction(id){
  else pair.saved=true;
  workshop();refocus(id);say(tr('Check your downloads for ','Busca en tus descargas ')+W.filename(data));
 }
-function showKit(){noMap(teaching())}
+function showKit(){noMap(room.active?room.room():teaching())}
 function kitAction(id){
+ if(id.startsWith('rr-'))return room.action(id);
  if(id!=='kit-pdf')return;
  const raw=atob($(language+'-files').content.textContent);
  const name='paper-kit-'+language+'.pdf';
@@ -344,6 +352,7 @@ function kitAction(id){
  say(tr('Check your downloads for ','Busca en tus descargas ')+name);
 }
 function finishedPages(which){
+ if(tab==='teacher'&&which==='teacher')return room.report();
  if(tab==='pair'&&pair?.step==='review'&&which==='pair')return journalPages(W.journalLevel(pair));
  if(tab==='solo'&&lesson.view==='transfer'&&lesson.done&&which==='solo')return lessonPage(lesson);
  return '';
@@ -368,7 +377,7 @@ function printPage(which){
  if(which==='html'){
     if(!modal.open||!modal.classList.contains('proof'))return;
     const raw=exportHTML($('printout').innerHTML,$('bookcss').textContent,$('credits').content.textContent);
-    const name='paper-'+(tab==='pair'?'PRIVATE-journal':'practice')+'-'+language+'.html';
+    const name='paper-'+(tab==='pair'?'PRIVATE-journal':tab==='teacher'?'group':'practice')+'-'+language+'.html';
     download(name,raw,'text/html;charset=utf-8');
     if(tab==='solo')lesson.kept=true;
     say(tr('Check your downloads for ','Busca en tus descargas ')+name);return;
@@ -379,8 +388,9 @@ function printPage(which){
  modal.classList.add('proof');
  popup(tr('Print preview','Vista de impresión'),
     btns(primary('print-now',tr('Print','Imprimir'),true,'print'),b('print-html',tr('Save a reading copy','Guardar copia de lectura'),'download','secondary'))+
+    (tab==='teacher'?fine(tr('This summary contains group counts only. To resume, save the private record as JSON.','El resumen contiene solo cifras del grupo. Para continuar, guarda el registro privado en JSON.')):
     fine(tr('The copy contains the answers. Open it in a browser to read or print it. To resume a workshop, save the private journal as JSON.',
-            'La copia contiene las respuestas. Ábrela en el navegador para leerla o imprimirla. Para continuar un taller, guarda el diario privado en JSON.'))+
+            'La copia contiene las respuestas. Ábrela en el navegador para leerla o imprimirla. Para continuar un taller, guarda el diario privado en JSON.')))+
     '<div class="reports">'+html+'</div>'+btns(b('dismiss',tr('Return','Volver'),'back','secondary')));
 }
 function render(){
@@ -395,12 +405,14 @@ function movePiece(i){
  lesson.pick=i;solo();say(loc(i,lesson.seat));
 }
 function setTab(key){
+ if(room.active)return room.exit(()=>setTab(key));
  say('');
  tab=key;
  if(key==='pair'&&!pair)pair=W.fresh();
  advance();
 }
 function act(id){
+ if(room.active&&!id.startsWith('rr-'))room.invalidate();
  if(W.inPass(pair)&&(id.startsWith('page-')||id==='open'||id==='to-pair'))return;
  if(id.startsWith('set-')){
    say('');setLanguage(id.slice(4));render();refocus(id);return;
@@ -416,7 +428,7 @@ function act(id){
  if(id==='to-pair')return setTab('pair');
  if(id==='about')return about();
  if(id==='dismiss')return closePanel();
- if(id==='open')return openPanel();
+ if(id==='open'&&!room.active)return openPanel();
  if(id.startsWith('print-'))return printPage(id.slice(6));
  if(id.startsWith('file-'))return fileAction(id);
  if(tab==='solo')soloAction(id);
@@ -487,6 +499,7 @@ document.addEventListener('input',e=>{
  }
 });
 document.addEventListener('change',e=>{
+ if(e.target.dataset.rr)return room.change(e.target);
  const {id,value}=e.target;
  if(['across','down'].includes(id)&&tab==='solo'){
    lesson[id]=value;lesson.tested=false;
@@ -498,7 +511,7 @@ render();
 // Keep drafts in memory. A native warning, where supported, gives a
 // writer one chance to stop an accidental reload on a shared device.
 function warnBeforeLeaving(event){
- if(!W.unsaved(pair)&&(!lesson.reflection.trim()||lesson.kept))return;
+ if(!room.dirty&&!W.unsaved(pair)&&(!lesson.reflection.trim()||lesson.kept))return;
  event.preventDefault();
  event.returnValue=true;
 }

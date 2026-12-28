@@ -6,6 +6,9 @@ import {Script} from 'node:vm';
 import {setLanguage} from '../src/views.mjs';
 import {exportHTML,journalPages} from '../src/teaching.mjs';
 import {walkthrough,sampleFiles} from './samples.mjs';
+import {entry} from './desk.mjs';
+import {classReport} from '../src/reading-view.mjs';
+import {blank,manual,writer,save,fromJournal} from '../src/readings.mjs';
 import {parseLetter} from '../src/letters.mjs';
 const sha=(raw,fmt='hex')=>createHash('sha256').update(raw).digest(fmt);
 const read=x=>readFileSync(x,'utf8');
@@ -38,7 +41,7 @@ for(const file of readdirSync('src').filter(x=>x.endsWith('.mjs'))){
  const app=read('src/'+file);
  assert.doesNotMatch(app,/\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|localStorage|sessionStorage|indexedDB|serviceWorker|eval|document\.cookie)\b/,file);
 }
-const report={bytes,sha256:sha(html),pdf:{},examples:0,readingCopies:0};
+const report={bytes,sha256:sha(html),pdf:{},examples:0,readingCopies:0,groupCopies:0,teacherPages:0};
 for(const lang of ['en','es']){
  const embedded=Buffer.from(template(lang+'-files'),'base64');
  assert(embedded.equals(readFileSync('guide/paper-kit-'+lang+'.pdf')));
@@ -48,6 +51,11 @@ for(const lang of ['en','es']){
  assert.doesNotMatch(pdf,/\/(?:OpenAction|JavaScript|EmbeddedFile|Launch|AcroForm)\b/);
  report.pdf[lang]=sha(embedded);
  setLanguage(lang);
+ const [pageName,page]=entry(lang);
+ assert.equal(pageName,lang==='es'?'CLASE-ES.html':'CLASS-EN.html');
+ assert(page.includes('href="paper-bearings.html?mode=readings&amp;lang='+lang+'"'));
+ assert(page.includes('href="paper-kit-'+lang+'.pdf"'));
+ report.teacherPages++;
  for(const filename of Object.values(sampleFiles(lang))){
    parseLetter(filename);
    report.examples++;
@@ -59,6 +67,22 @@ for(const lang of ['en','es']){
    assert(copy.includes('lang="'+lang+'"'));
    for(const {note} of log.rounds)assert(!copy.includes(note.key));
    report.readingCopies++;
+ }
+ // Exercise both a paired report and the no-pairs path without importing
+ // sample data into a lesson. These are synthetic fixtures for the audit.
+ const fixture=walkthrough(lang).finished;
+ for(const [i,{note,answer}] of fixture.rounds.entries())note.key=answer.key=(i+45).toString(16).padStart(24,'0');
+ const digital=fromJournal(blank(),writer(1),fixture,'boat');
+ const paper={...writer(1),a1:manual('unsure','first'),a2:manual('match','first')};
+ for(const row of [digital,paper]){
+   const summary=classReport(save(blank(),row));
+   assert.doesNotMatch(summary,/\b(?:NaN|Infinity|undefined)\b/);
+   const copy=exportHTML(summary,css,credits);
+   local(copy);
+   assert.doesNotMatch(copy,/<(?:script|button|input|textarea|a|form|select|canvas|iframe)\b|data-do=|data-rr=|\b(?:Case|Caso) \d+/i);
+   assert(copy.includes('lang="'+lang+'"'));
+   for(const {note,answer} of fixture.rounds)for(const privatePart of [note.key,note.words,answer.comment])assert(!copy.includes(privatePart));
+   report.groupCopies++;
  }
 }
 console.log(JSON.stringify(report,null,2));

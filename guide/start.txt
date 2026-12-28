@@ -5,6 +5,7 @@ ENGLISH
 
 Unzip the whole folder first. Open paper-bearings.html in a recent browser.
 Select EN. No sign-in, server, online fonts or installation required.
+Teachers can start with CLASS-EN.html for direct links in a single tab.
 On a phone use a browser that runs local HTML and JavaScript. If the phone
 only offers a file preview, open the hosted app before the lesson or use paper.
 
@@ -17,6 +18,10 @@ RUN A 20-MINUTE LESSON
 Open Teacher’s kit. Start in pairs before the solo exercise if you want
 to observe an unaided first attempt. Keep the worked example on page 5
 and in Teacher’s kit covered until after B. Omit all personal details.
+For comparison, use one writer and three readers. Each reader waits
+out of sight and earshot until their turn. A1 and its rewrite A2 use
+the boat on the same map. B uses a buoy on another map with a new target.
+A reader who already knows the task or the target can still practise.
 Use the flat map or the 3D table. Tab to the map, use arrows to explore
 and press Enter or Space on a mooring. To work on paper, open
 paper-kit-en.pdf and print single-sided, scaled to fit Letter or A4.
@@ -36,6 +41,17 @@ Check your Downloads folder. The eight characters before .json help
 identify a set. Files are plain text.
 Keep the journal and printed pages away from the next reader.
 
+FOLLOW THE SECOND MARK
+After B, open Teacher’s kit and select Open reading table. The eight
+fictional cases stay separate. Start my record creates a blank register.
+One writer means one case. Enter paper marks or read the private journal.
+Use a new reader for each first encounter. Always keep B separate.
+
+Keep case updates this tab only. Save record downloads a separate,
+unencrypted paper-PRIVATE-class file. Check that it downloaded.
+Open record resumes it. Group summary produces a reading copy with no
+case numbers. Use discretion with small groups. See CLASS-EN.html.
+
 TRY THE FICTIONAL EXAMPLE
 In example-en, use Open file for paper-PRIVATE-journal-aec10f01.json.
 Choose Open reply and select paper-reply-aec10f01.json. Both spots
@@ -48,6 +64,7 @@ ESPAÑOL
 
 Descomprime la carpeta. Abre paper-bearings.html en un navegador reciente.
 Pulsa ES. No necesitas conexión, instalación, servidor ni cuenta.
+Para docentes, CLASE-ES.html abre los accesos en una sola pestaña.
 En un teléfono, usa un navegador que admita HTML local con JavaScript.
 Si el teléfono solo ofrece una vista previa, abre la versión web antes de
 la clase o usa los recortables.
@@ -62,6 +79,10 @@ CLASE DE 20 MINUTOS
 Abre Para docentes. Para observar un primer intento sin ayuda, empieza
 en pareja y deja la práctica individual para después. Tapa el ejemplo de
 la página 5 y de Para docentes hasta terminar B. Evita datos personales.
+Para comparar, usa un autor y tres lectores. Cada lector espera sin ver
+ni oír la actividad hasta su turno. En A1 y su revisión A2 usa el barco
+en el mismo plano. En B usa la boya en otro plano con un nuevo destino.
+Quien ya conozca la tarea o el destino puede practicar.
 Usa el plano o la maqueta. Con el teclado, pulsa Tab,
 recorre el plano con las flechas y elige un amarre con Intro o Espacio.
 Para la versión en papel, imprime paper-kit-es.pdf a una cara y ajusta
@@ -83,6 +104,17 @@ Guarda tras cada cambio. Si el diario lleva «reviewed», contiene la
 Los ocho caracteres antes de .json ayudan a identificar el conjunto.
 Son archivos sin cifrar. Reserva el diario y las hojas impresas para
 que el próximo lector no vea la solución.
+
+LA SEGUNDA MARCA
+Después de B, elige Para docentes y Abrir mesa de lectura. Los ocho
+casos ficticios van aparte. Crear registro empieza un grupo vacío.
+Un caso por autor. Pasa las marcas del papel o lee el diario privado.
+Busca a un lector nuevo para cada primera lectura. Analiza B por separado.
+
+Guardar caso actualiza la pestaña. Guardar registro descarga un archivo
+paper-PRIVATE-class sin cifrar. Comprueba la descarga. Usa Abrir registro
+para continuar. Resumen del grupo genera una copia sin números de caso.
+Ten cuidado con los grupos pequeños. Consulta CLASE-ES.html.
 
 EJEMPLO FICTICIO
 En example-es abre paper-PRIVATE-journal-aec10f02.json con Abrir archivo.

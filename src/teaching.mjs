@@ -37,14 +37,14 @@ export function teaching(){
      tr('Barrier games already use hidden constructions and instructions. Here, opposite seats, an alternative destination and an underlined phrase help the writer locate uncertainty.',
         'Los juegos de barrera ya emplean instrucciones y construcciones ocultas. Aquí, los asientos opuestos, una opción alternativa y la frase subrayada ayudan a detectar la duda.')]];
  const steps=[
-   [tr('First note','Primera nota'),tr('In Work in pairs, let the writer choose a piece and a secret destination. For an unaided first attempt, save Try a note for later. No pointing or extra hints.',
-      'En la actividad en pareja, quien escribe elige una pieza y un destino secreto. Para observar un primer intento sin ayuda, reserva Prueba una nota para después. Evita gestos y pistas extra.')],
+   [tr('First note','Primera nota'),tr('In Work in pairs, choose the boat for A. The writer selects a secret spot. Save Try a note for later. No pointing or extra hints.',
+      'En pareja, usa el barco para A. Quien escribe elige un destino secreto. Reserva Prueba una nota para después. Evita gestos y pistas extra.')],
    [tr('First reading','Primera lectura'),tr('Ask the reader to choose one spot, mark a second only if it fits, then underline the words that guided them. Let them explain in their own words.',
       'Pide al lector que elija un sitio y marque un segundo solo si también le parece posible. Luego puede subrayar la pista y explicar cómo la interpretó.')],
-   [tr('Rewrite for someone new','Revisión para otra persona'),tr('Compare both seats. Keep the same destination. Change the words and pass the new note to someone who has not seen it. Up to three versions fit in one journal.',
-      'Comparen ambos lados. Mantengan el destino, cambien la frase y pásenla a alguien que no conozca la solución. El diario admite hasta tres versiones.')],
-   [tr('A different harbour','Otro puerto'),tr('Save the journal. Start a new round and switch pieces. Use a fresh chart without examples or prompts. Ask which words still work when the reader changes seats.',
-      'Guarda el diario. Empieza otra ronda y cambia de pieza. Usa un plano nuevo sin ejemplos ni plantillas. Pregunta qué palabras funcionan cuando el lector cambia de lado.')]];
+   [tr('Rewrite for someone new','Revisión para otra persona'),tr('Compare both seats. Show the lighthouse example to the writer only. Keep the destination. Revise the wording for a new reader. The table uses the first rewrite.',
+      'Comparen los dos lados. Muestra el ejemplo del faro solo al autor. Conserva el destino y revisa la nota para otro lector. La mesa cuenta la primera revisión.')],
+   [tr('A different harbour','Otro puerto'),tr('Save A. Start a new round with the buoy for B. The same writer chooses a new spot on a different map, without a model or hints. Bring in the third reader.',
+      'Guarda A. Empieza otra ronda con la boya para B. El mismo autor elige otro destino en un plano distinto, sin ejemplos ni pistas. Llama al tercer lector.')]];
  return '<article class="teacher"><div class="lesson-start"><div>'+title(tr('Writing for the other side','Escribir para el otro lado'))+
  copy(tr('A 20-minute lesson for ages 11 to 15. Can another person find one exact spot using only your sentence?',
     'Actividad de 20 minutos para edades de 11 a 15 años. ¿Puede otra persona encontrar un sitio exacto con solo leer tu frase?'))+
@@ -53,12 +53,16 @@ export function teaching(){
     'Cinco páginas en español. Cambia a EN para inglés. Una vez impresas, no requieren dispositivos.'))+'</div>'+
  '<figure class="preview">'+demo()+'<figcaption>'+tr('“Just left of the lighthouse.”','«Justo a la izquierda del faro».')+
  '<span>'+tr('Two readers can follow this exactly and still disagree.','Dos personas pueden seguir la pista al pie de la letra y discrepar.')+'</span></figcaption></figure></div>'+
+ '<div class="rr-entry">'+I('boat')+'<div>'+heading(tr('The second mark','La segunda marca'))+
+ '<p>'+tr('Compare first choices with all the marks from the same group. Start with eight fictional cases.','Compara los aciertos con todas las marcas del mismo grupo. Prueba con ocho casos ficticios.')+'</p></div>'+
+ b('rr-start',tr('Open reading table','Abrir mesa de lectura'),'arrow','secondary')+'</div>'+
  '<div class="kit-body"><section>'+heading(tr('A round in four steps','Una ronda en cuatro pasos'))+
  '<ol class="lesson-steps">'+steps.map(([h,t])=>'<li>'+C(h,t)+'</li>').join('')+'</ol></section>'+
  '<aside>'+heading(tr('What to look for','Qué observar'))+
  C(tr('Did the first choice match?','¿Acertó al primer intento?'),tr('Record it separately from a second choice. A match can still leave two plausible places.','Registra la primera opción por separado. Un acierto puede ocultar dos interpretaciones.'))+
  C(tr('Which phrase mattered?','¿Qué frase fue decisiva?'),tr('Ask what the reader underlined and how the writer changed that wording. The app never grades their prose.','Pregunta qué subrayó el lector y cómo revisó esas palabras el autor. La app no califica textos.'))+
- C(tr('Was the destination new?','¿Conocía ya el destino?'),tr('Separate repeat or uncertain readings from first looks. A correct answer after seeing the target can come from memory.','Separa las repeticiones y los casos inciertos de las primeras lecturas. Si ya se vio el destino, es posible acertar de memoria.'))+
+ C(tr('Was the task new?','¿Conocía la tarea?'),tr('For three first encounters, reserve one new reader each for A1, A2 and B. While waiting, give them a different activity out of sight and earshot. Anyone who already knows the task or target can practise. Keep uncertainty separate.',
+ 'Para comparar, reserva tres lectores por autor, uno para A1, otro para A2 y otro para B. Dales otra actividad fuera de la vista y del oído del grupo hasta su turno. Quien conozca la tarea o el destino puede practicar. Separa los casos inciertos.'))+
  '</aside></div>'+workedExample()+
  '<section class="manual">'+heading(tr('Before class','Antes de la clase'))+
  '<details open><summary>'+tr('One screen, two screens or paper','Una pantalla, dos o papel')+'</summary>'+

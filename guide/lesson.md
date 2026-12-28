@@ -6,7 +6,7 @@ An activity for ages 11–15 · 20 minutes · [Español](#español)
 
 ## Before class
 
-Use [the paper kit](paper-kit-en.pdf) or [open directly in pairs](https://eazyhood.github.io/paper-bearings/?mode=pair&lang=en). Start without the solo puzzle. Keep the example on page 5 and the worked example in Teacher’s kit covered until everyone has finished B. Use two adjacent pairs so the readers can change places for the rewrite. A participant who has already seen the target can still practise. Record that difference.
+Use [the paper kit](paper-kit-en.pdf) or [open directly in pairs](https://eazyhood.github.io/paper-bearings/?mode=pair&lang=en). Start without the solo puzzle. Keep the example on page 5 and the worked example in Teacher’s kit covered until everyone has finished B. For a comparison, group one writer with three readers, one each for A1, A2 and B. Keep those waiting busy with a separate activity where they cannot watch or hear the exercise or the lighthouse example. Brief each reader just before their turn. If you have only two pairs, swap readers for practice. Someone who already knows the task or the target is no longer a first encounter.
 
 On paper, print one set per writer, single-sided, fit to Letter or A4. Keep pages 1 and 5. Cut pages 2–4 along the dashed lines. Sit partners across a table, with a folder between them. Each person keeps the writing on their own map upright. Use a pencil and erase any marks before another reader takes the map.
 
@@ -14,7 +14,7 @@ On paper, print one set per writer, single-sided, fit to Letter or A4. Keep page
 |---|---|---|
 | 0–3 min | Set out the A maps. Show the boat, landmarks and available moorings. Keep pointing and hints out of the next round. | Blank slips or a new workshop |
 | 3–7 min | A1. The writer chooses a private spot and writes one direction. The reader chooses, marks another possible place if needed, underlines the key words and can leave a comment. | Original text, first and optional second choice, underlined words, prior knowledge |
-| 7–13 min | A2. Align all three landmarks on the slip with the writer’s map. The slip text will be upside down. Ask which part of the instruction could allow another choice. Discuss the lighthouse example. Keep the target fixed and revise for someone who has not seen it. | A new version and a separate response |
+| 7–13 min | A2. Align all three landmarks on the slip with the writer’s map. The slip text will be upside down. Ask which part of the instruction could allow another choice. Discuss the lighthouse example with the writer only. Keep the target fixed and revise for someone who has not seen it. | A new version and a separate response |
 | 13–20 min | B. Put A away. Give out the B maps and use a buoy. Keep the same writer for the comparison. Choose a fresh destination and write without a model, template or additional help. | A new instruction and what its reader inferred |
 
 On a screen, the chart rotates automatically at handoff. Use **New round** after saving A. Select the buoy for B. The digital maps vary each round. In a mixed paper and digital group keep both sides of a given exchange on the same map. The printed B map is fixed.
@@ -38,6 +38,8 @@ This is a proposed check. **No student trial has taken place.** With school perm
 
 For each phase, report a numerator and denominator for first-choice matches, then for first-choice matches without an alternative. Count only first encounters in those two fractions and state how many other readings were set aside. Compare A1 and A2 for writers with both. Review their language even when both answers were right. Examine B separately as near transfer. Avoid treating a different layout or a different partner as an equivalent test of difficulty.
 
+In 1.1.0, open **Teacher’s kit → Open reading table** after B. Start with one case per writer. Keep the first note and first rewrite together. Record no return separately from an activity that never began. For the first attempt with B, verify the new map, new target, same writer and absence of help. Select a nonzero cell under **Paired readings** to find the corresponding slips and a question. [Teacher instructions](readings.md).
+
 If A2 improves but B remains ambiguous, ask whether the lesson trained a fixed sentence. Try a different map with a missing landmark or ask for a route through a school using an agreed entrance as the reference. If readers almost never mark an alternative, first check whether they understood the option. If the turn itself is confusing, practise rotating an unmarked paper copy before collecting the next set.
 
 Changing readers, repetition and the demonstration can each affect the result. This classroom check cannot identify a cause. A later comparison could allocate otherwise similar groups to feedback or revision alone, then have unfamiliar readers assess new directions without knowing which group wrote them.
@@ -52,7 +54,7 @@ Changing readers, repetition and the demonstration can each affect the result. T
 
 ### Preparación
 
-Usa los [recortables](paper-kit-es.pdf) o [entra directamente en pareja](https://eazyhood.github.io/paper-bearings/?mode=pair&lang=es). Reserva el ejemplo del faro para después de A1. Tapa el ejemplo resuelto de la página 5 y de Para docentes hasta que todos terminen B. Dos parejas pueden intercambiar lectores. Si alguien ya conoce el destino, registra la lectura como práctica.
+Usa los [recortables](paper-kit-es.pdf) o [entra directamente en pareja](https://eazyhood.github.io/paper-bearings/?mode=pair&lang=es). Reserva el ejemplo del faro para después de A1. Tapa el ejemplo resuelto de la página 5 y de Para docentes hasta que todos terminen B. Para comparar las tres fases, forma grupos de un autor y tres lectores, uno para A1, otro para A2 y otro para B. Mientras esperan, dales otra actividad donde no vean ni oigan el ejercicio ni el ejemplo del faro. Explica la tarea a cada lector cuando llegue su turno. Dos parejas pueden intercambiar lectores para practicar. Quien ya conozca la tarea o el destino se registra como práctica.
 
 En papel, imprime un juego por autor a una cara, ajustado a carta o A4. Conserva las páginas 1 y 5. Recorta las páginas 2 a 4 por las líneas discontinuas. Separa los dos lados de la mesa con una carpeta. Cada participante mantiene el texto de su plano derecho desde su asiento. Usa lápiz y borra las marcas antes de entregar el plano a otra persona.
 
@@ -60,7 +62,7 @@ En papel, imprime un juego por autor a una cara, ajustado a carta o A4. Conserva
 |---|---|---|
 | 0–3 | Prepara los planos A. Muestra el barco, los tres puntos de referencia y los amarres. Desde ahora se evitan gestos y pistas. | Fichas en blanco o taller nuevo |
 | 3–7 | A1. El autor elige un destino secreto y escribe una indicación. El lector elige un punto, puede marcar otro, subraya la pista y explica su elección. | Nota, elección, alternativa, palabras y exposición previa |
-| 7–13 | A2. Alinea los tres dibujos de la respuesta con el plano del autor. El texto quedará boca abajo. Pregunta qué admite otra lectura. Comenta el ejemplo del faro. Conserva el destino y revisa la nota para una persona que lo desconozca. | Otra frase y una respuesta independiente si es posible |
+| 7–13 | A2. Alinea los tres dibujos de la respuesta con el plano del autor. El texto quedará boca abajo. Pregunta qué admite otra lectura. Comenta el ejemplo del faro solo con el autor. Conserva el destino y revisa la nota para una persona que lo desconozca. | Otra frase y una respuesta independiente si es posible |
 | 13–20 | B. Guarda A. Usa el plano B con la boya. Conserva al autor para la comparación. Elige un destino nuevo y escribe sin plantilla, ejemplo ni ayuda adicional. | Instrucción para otro plano e interpretación |
 
 En la pantalla, la aplicación presenta el plano desde el otro lado. Guarda el diario de A antes de **Otra ronda** y elige la boya para B. Los planos digitales varían y los impresos son fijos. Asegúrate de que ambos participantes trabajen con el mismo plano. Cambia los papeles de autor y lector en una sesión posterior.
@@ -74,6 +76,8 @@ En la pantalla, la aplicación presenta el plano desde el otro lado. Guarda el d
 - Prueba otra manera de describir el lugar sin mencionar filas ni columnas. Para el ejemplo A, prueba «Con el cobertizo abajo a la izquierda, elige el amarre justo debajo del faro». Comprueba la pista desde ambos asientos.
 
 **La actividad aún no se ha probado con estudiantes.** Con permiso del centro y sus medidas de protección, el docente puede asignar códigos anónimos y registrar en la página 5 cuántos inician y completan cada fase. Evita guardar nombres o detalles personales. Para cada fase, calcula sobre las primeras lecturas el número de aciertos y el número de aciertos sin alternativa, cada uno con su denominador. Indica cuántas respuestas excluiste por repetición, duda o ausencia. Compara A1 y A2 de los mismos autores. Analiza B por separado.
+
+En 1.1.0, después de B, ve a **Para docentes → Abrir mesa de lectura**. Crea un caso por autor. Conserva juntas la primera nota y su primera revisión. Distingue una respuesta pendiente de una fase sin empezar. En el primer intento con la boya comprueba que el plano y el destino sean nuevos y que el mismo autor haya trabajado sin ayuda. Pulsa una cifra distinta de cero en **Lecturas emparejadas** para localizar las fichas y preparar la pregunta. [Guía docente](readings.md#la-segunda-marca).
 
 Si mejora A2 pero reaparece la duda en B, comprueba si se aprendió una plantilla. Prueba una ruta del colegio con una entrada de referencia. Si nadie señala un segundo lugar, comprueba que se entendió esa opción. Si cuesta girar el plano, practica antes con una copia sin marcas. El cambio de lector, la repetición y la explicación pueden influir. Esta prueba no establece causalidad. Una comparación posterior podría asignar grupos a revisión con y sin devolución y encargar la lectura de textos nuevos a personas que desconozcan el grupo de origen.
 
